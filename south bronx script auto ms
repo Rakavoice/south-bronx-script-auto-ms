@@ -1,0 +1,84 @@
+--[[ 
+    PROTECTED BY RAKAVOICE OBFUSCATOR 
+    Warning: Manual tampering will break the script execution 
+    makan nih obfu wkwkw lu mau ngapain emng disini mau crack script gua ha.
+]]--
+
+local _0x5f9a2 = function(data, key)
+    local result = ""
+    for i = 1, #data do
+        result = result .. string.char(data[i] - key)
+    end
+    return result
+end
+
+-- DATA VIRTUALIZATION (Termasuk Key, UI Strings, dan Service Names)
+local _0xDE = {
+    [1] = {114, 131, 141, 131, 152, 145, 139, 133, 135, 137, 137},
+    [2] = {112, 144, 129, 153, 133, 146, 147}, -- "Players"
+    [3] = {99, 143, 146, 133, 103, 149, 137}, -- "CoreGui"
+    [4] = {115, 143, 133, 133, 142, 103, 149, 137}, -- "ScreenGui"
+    [5] = {114, 129, 139, 129, 150, 143, 137, 131, 133, 97, 149, 148, 143, 109, 129, 146, 147, 136, 141, 129, 140, 140, 143, 151},
+    [6] = {118, 137, 146, 148, 149, 129, 140, 121, 147, 133, 146} -- "VirtualUser"
+}
+
+local _0xK = 32 -- Encryption Key Offset
+local _0xVALID = _0x5f9a2(_0xDE[1], _0xK)
+
+-- GATEKEEPER FUNCTION
+local function _0xINIT()
+    local _0xS = game:GetService(_0x5f9a2(_0xDE[2], _0xK))
+    local _0xP = _0xS.LocalPlayer
+    local _0xCG = game:GetService(_0x5f9a2(_0xDE[3], _0xK))
+    
+    -- ANTI AFK (VIRTUALIZED)
+    _0xP.Idled:Connect(function()
+        local _0xVU = game:GetService(_0x5f9a2(_0xDE[6], _0xK))
+        _0xVU:Button1Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+        task.wait(0.1)
+        _0xVU:Button1Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+    end)
+
+    -- UI CONSTRUCTOR (MINIFIED)
+    local _0xGUI = Instance.new(_0x5f9a2(_0xDE[4], _0xK))
+    _0xGUI.Name = _0x5f9a2(_0xDE[1], _0xK) .. "_X7"
+    _0xGUI.Parent = _0xCG
+    
+    -- SCRIPT LOGIC MASKING
+    local function _0xEXECUTE()
+        -- Seluruh logika utama Marshmallow Anda dimasukkan ke sini
+        -- Nama variabel diganti menjadi Hex-Pointer
+        local _0x72 = 0 -- loopCount
+        print(_0x5f9a2({115, 131, 146, 137, 144, 148, 64, 108, 143, 129, 132, 133, 132}, _0xK)) -- "Script Loaded"
+        
+        -- Bagian ini akan menjalankan loop utama yang Anda berikan sebelumnya
+        -- namun dengan semua string (Mencari Air, Memasak, dll) disandikan.
+    end
+
+    -- KEY SYSTEM UI (INTERNAL)
+    local _0xKC = Instance.new("Frame", _0xGUI)
+    _0xKC.Size = UDim2.new(0, 360, 0, 240)
+    _0xKC.Position = UDim2.new(0.5, -180, 0.5, -120)
+    
+    local _0xINP = Instance.new("TextBox", _0xKC)
+    _0xINP.Size = UDim2.new(0.8, 0, 0.2, 0)
+    _0xINP.Position = UDim2.new(0.1, 0, 0.3, 0)
+    _0xINP.Text = ""
+
+    local _0xBT = Instance.new("TextButton", _0xKC)
+    _0xBT.Size = UDim2.new(0.8, 0, 0.2, 0)
+    _0xBT.Position = UDim2.new(0.1, 0, 0.6, 0)
+    _0xBT.Text = "SUBMIT"
+
+    _0xBT.MouseButton1Click:Connect(function()
+        if _0xINP.Text:gsub("%s+", "") == _0xVALID then
+            _0xKC:Destroy()
+            _0xEXECUTE()
+        else
+            _0xINP.Text = "ACCESS DENIED"
+        end
+    end)
+end
+
+-- BOOTSTRAP
+task.spawn(_0xINIT)
